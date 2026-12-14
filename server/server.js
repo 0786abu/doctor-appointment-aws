@@ -15,12 +15,12 @@ const app = express();
 
 const port = process.env.PORT || 3000
 
-// app.use(cors({
-//     origin: process.env.CLIENT_URL,
-//     methods: ["GET", "POST", "PUT", "DELETE"],
-//     allowedHeaders: ["Origin", "X-Requested-With", "Content-Type", "Authorization"],
-//     credentials: true
-// }))
+app.use(cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Origin", "X-Requested-With", "Content-Type", "Authorization"],
+    credentials: true
+}))
 app.use(express.json())
 app.use(cookieParser())
 
