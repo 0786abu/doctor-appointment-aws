@@ -31,6 +31,10 @@ app.use("/payment",PaymentRouter)
 app.use("/extra",ExtraRouter)
 app.use("/contact",ContactRounter)
 app.use("/report",ReportRouter)
+app.get("/",(req,res)=>{
+    res.send("Api Working")
+})
+
 
 Database()
 
