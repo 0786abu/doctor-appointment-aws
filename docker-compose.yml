@@ -22,11 +22,11 @@ services:
     expose:
       - "5800"
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", ":5800/"]
+      test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:5800/ || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 20s
+      start_period: 60s
     networks:
       - doctor-appointment-network
 
