@@ -6,6 +6,10 @@ services:
       dockerfile: dockerfile
     ports:
       - "80:80"
+      - "443:443"
+    volumes:
+      - /etc/letsencrypt/live/appointmenthub.duckdns.org/fullchain.pem:/etc/nginx/ssl/fullchain.pem:ro
+      - /etc/letsencrypt/live/appointmenthub.duckdns.org/privkey.pem:/etc/nginx/ssl/privkey.pem:ro
     depends_on:
       backend:
         condition: service_healthy
