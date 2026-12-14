@@ -18,7 +18,7 @@ const PaymentForm = () => {
     if (!stripe || !elements) return;
     dispatch(setPaymentLoading())
     try {
-      const {data} = await axios.post(`http://localhost/api/payment/stripe/${id}`,{amount},{
+      const {data} = await axios.post(`/api/payment/stripe/${id}`,{amount},{
         headers:{
                 'Content-Type':'application/json'
             },

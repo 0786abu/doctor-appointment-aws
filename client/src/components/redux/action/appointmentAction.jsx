@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 export const createAppointment = (appointmentData,id,navigate)=>async(dispatch)=>{
     dispatch(setApp_CreateLoading())
     try {
-        const {data} = await axios.post(`http://localhost/api/appointment/create/${id}`,appointmentData,{
+        const {data} = await axios.post(`/api/appointment/create/${id}`,appointmentData,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -24,7 +24,7 @@ export const createAppointment = (appointmentData,id,navigate)=>async(dispatch)=
 export const AllAppointments = ()=>async(dispatch)=>{
     dispatch(setAppointmentLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/appointment/all-appointments`,{
+        const {data} = await axios.get(`/api/appointment/all-appointments`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -39,7 +39,7 @@ export const AllAppointments = ()=>async(dispatch)=>{
 export const DoctorAppointments = ()=>async(dispatch)=>{
     dispatch(setAppointmentLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/appointment/doctor-appointments`,{
+        const {data} = await axios.get(`/api/appointment/doctor-appointments`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -54,7 +54,7 @@ export const DoctorAppointments = ()=>async(dispatch)=>{
 export const PatientAppointments = ()=>async(dispatch)=>{
     dispatch(setAppointmentLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/appointment/patient-appointments`,{
+        const {data} = await axios.get(`/api/appointment/patient-appointments`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -69,7 +69,7 @@ export const PatientAppointments = ()=>async(dispatch)=>{
 export const PatientCancelAppointment = (id)=>async(dispatch)=>{
     dispatch(setCancelLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/appointment/patient-cancel/${id}`,{
+        const {data} = await axios.get(`/api/appointment/patient-cancel/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -88,7 +88,7 @@ export const PatientCancelAppointment = (id)=>async(dispatch)=>{
 export const DoctorCancelAppointment = (id)=>async(dispatch)=>{
     dispatch(setCancelLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/appointment/doctor-cancel/${id}`,{
+        const {data} = await axios.get(`/api/appointment/doctor-cancel/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -106,7 +106,7 @@ export const DoctorCancelAppointment = (id)=>async(dispatch)=>{
 export const PatientDeleteAppointment = (id)=>async(dispatch)=>{
     dispatch(setDeleteLoading())
     try {
-        const {data} = await axios.delete(`http://localhost/api/appointment/patient-delete/${id}`,{
+        const {data} = await axios.delete(`/api/appointment/patient-delete/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -124,7 +124,7 @@ export const PatientDeleteAppointment = (id)=>async(dispatch)=>{
 export const DoctorDeleteAppointment = (id)=>async(dispatch)=>{
     dispatch(setDeleteLoading())
     try {
-        const {data} = await axios.delete(`http://localhost/api/appointment/doctor-delete/${id}`,{
+        const {data} = await axios.delete(`/api/appointment/doctor-delete/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -142,7 +142,7 @@ export const DoctorDeleteAppointment = (id)=>async(dispatch)=>{
 export const AdminDeleteAppointment = (id)=>async(dispatch)=>{
     dispatch(setCancelLoading())
     try {
-        const {data} = await axios.delete(`http://localhost/api/appointment/admin-delete/${id}`,{
+        const {data} = await axios.delete(`/api/appointment/admin-delete/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -160,7 +160,7 @@ export const AdminDeleteAppointment = (id)=>async(dispatch)=>{
 export const DoctorCompeletdAppointment = (id)=>async(dispatch)=>{
     dispatch(setCompleteLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/appointment/doctor-completed/${id}`,{
+        const {data} = await axios.get(`/api/appointment/doctor-completed/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'

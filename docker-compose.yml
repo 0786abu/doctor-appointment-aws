@@ -22,7 +22,7 @@ services:
     expose:
       - "5800"
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:5800/"]
+      test: ["CMD", "wget", "--spider", "-q", ":5800/"]
       interval: 10s
       timeout: 5s
       retries: 5

@@ -114,7 +114,7 @@ const DoctorLaunched = (doctorName,doctorid)=> `
     You can log in to your account, manage your profile, and connect with patients looking for quality care.
   </p>
   <p style="text-align: center; margin: 30px 0;">
-    <a href="http://localhost:5173/doctor_detail/${doctorid}" target="_blank" style="background-color: #2d89ef; color: white; padding: 12px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+    <a href=":5173/doctor_detail/${doctorid}" target="_blank" style="background-color: #2d89ef; color: white; padding: 12px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">
       🔗 View Your Public Profile
     </a>
   </p>

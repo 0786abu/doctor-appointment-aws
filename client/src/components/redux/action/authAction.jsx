@@ -5,7 +5,7 @@ import { createLoading, setDeletePatient, setError, setPateintRegister, setPatie
 export const PatientRegister = (patient,navigate)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/user/register",patient,{
+        const {data} = await axios.post("/api/user/register",patient,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -23,7 +23,7 @@ export const PatientRegister = (patient,navigate)=>async(dispatch)=>{
 export const VerifyEMailOTP = (otpcode,navigate)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/user/verify",{otpcode},{
+        const {data} = await axios.post("/api/user/verify",{otpcode},{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -44,7 +44,7 @@ export const VerifyEMailOTP = (otpcode,navigate)=>async(dispatch)=>{
 export const UserLogin = (patient,navigate)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/user/login",patient,{
+        const {data} = await axios.post("/api/user/login",patient,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -65,7 +65,7 @@ export const UserLogin = (patient,navigate)=>async(dispatch)=>{
 export const DoctorLogin = (doctor,navigate)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/doctor/doctorLogin",doctor,{
+        const {data} = await axios.post("/api/doctor/doctorLogin",doctor,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -86,7 +86,7 @@ export const DoctorLogin = (doctor,navigate)=>async(dispatch)=>{
 export const LogOut = ()=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.get("http://localhost/api/user/logout",{
+        const {data} = await axios.get("/api/user/logout",{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -107,7 +107,7 @@ export const LogOut = ()=>async(dispatch)=>{
 export const UpdatePatientProfle = (patient)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.put("http://localhost/api/user/updateProfile",patient,{
+        const {data} = await axios.put("/api/user/updateProfile",patient,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -128,7 +128,7 @@ export const AllPatient = (date)=>async(dispatch)=>{
     try {
         const queryParams = new URLSearchParams();
         if(date) queryParams.append("date",date)
-        const {data} = await axios.get(`http://localhost/api/user/allpatients?${queryParams.toString()}`,{
+        const {data} = await axios.get(`/api/user/allpatients?${queryParams.toString()}`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -145,7 +145,7 @@ export const AllPatient = (date)=>async(dispatch)=>{
 export const AdminDeletePatient = (id)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.delete(`http://localhost/api/user/admin-delete/${id}`,{
+        const {data} = await axios.delete(`/api/user/admin-delete/${id}`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -163,7 +163,7 @@ export const AdminDeletePatient = (id)=>async(dispatch)=>{
 export const AdminUpdateuser = (role,id,close)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.put(`http://localhost/api/user/admin-update/${id}`,{role},{
+        const {data} = await axios.put(`/api/user/admin-update/${id}`,{role},{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -185,7 +185,7 @@ export const AdminUpdateuser = (role,id,close)=>async(dispatch)=>{
 export const Update_Password_Admin = (profile)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.put(`http://localhost/api/user/changePassword`,profile,{
+        const {data} = await axios.put(`/api/user/changePassword`,profile,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -205,7 +205,7 @@ export const Update_Password_Admin = (profile)=>async(dispatch)=>{
 export const Forgot_Passwordd = (email)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.post(`http://localhost/api/user/forgot-password`,{email},{
+        const {data} = await axios.post(`/api/user/forgot-password`,{email},{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -223,7 +223,7 @@ export const Forgot_Passwordd = (email)=>async(dispatch)=>{
 export const Reset_Passwordd = (password,token,navigate)=>async(dispatch)=>{
     dispatch(createLoading())
     try {
-        const {data} = await axios.put(`http://localhost/api/user/reset-password/${token}`,{password},{
+        const {data} = await axios.put(`/api/user/reset-password/${token}`,{password},{
             headers:{
                 'Content-Type':'application/json'
             },

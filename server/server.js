@@ -38,5 +38,5 @@ app.get("/",(req,res)=>{
     res.send("Api Working")
 })
 app.listen(port,()=>{
-    console.log(`server running on port http://localhost:${port}`)
+    console.log(`server running on port :${port}`)
 })

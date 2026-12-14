@@ -9,7 +9,7 @@ export const fetch_Doctors = (type,name)=>async(dispatch)=>{
         const queryParams = new URLSearchParams();
         if(type) queryParams.append("type",type)
         if(name) queryParams.append("name",name)
-        const {data} = await axios.get(`http://localhost/api/doctor/alldoctors?${queryParams.toString()}`,{
+        const {data} = await axios.get(`/api/doctor/alldoctors?${queryParams.toString()}`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -32,7 +32,7 @@ export const Admin_fetch_Doctors = (type,name,isLaunched,featured)=>async(dispat
             if (featured === true || featured === false) {
                 queryParams.append("featured", featured);
               }
-        const {data} = await axios.get(`http://localhost/api/doctor/admin-alldoctors?${queryParams.toString()}`,{
+        const {data} = await axios.get(`/api/doctor/admin-alldoctors?${queryParams.toString()}`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -46,7 +46,7 @@ export const Admin_fetch_Doctors = (type,name,isLaunched,featured)=>async(dispat
 export const VerifyEMailOTPDoctor = (otpcode,navigate)=>async(dispatch)=>{
     dispatch(setCreateDoctorLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/doctor/verify",{otpcode},{
+        const {data} = await axios.post("/api/doctor/verify",{otpcode},{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -64,7 +64,7 @@ export const VerifyEMailOTPDoctor = (otpcode,navigate)=>async(dispatch)=>{
 export const VerifyEmailAgain = (otpcode,close)=>async(dispatch)=>{
     dispatch(setCreateDoctorLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/doctor/verify",{otpcode},{
+        const {data} = await axios.post("/api/doctor/verify",{otpcode},{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -86,7 +86,7 @@ export const VerifyEmailAgain = (otpcode,close)=>async(dispatch)=>{
 export const ResendEmailDoctor = (email,setTimer)=>async(dispatch)=>{
     dispatch(setResendLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/doctor/resend",{email},{
+        const {data} = await axios.post("/api/doctor/resend",{email},{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -104,7 +104,7 @@ export const ResendEmailDoctor = (email,setTimer)=>async(dispatch)=>{
 export const ResendEmailDoctorAgain = (email)=>async(dispatch)=>{
     dispatch(setResendLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/doctor/resend",{email},{
+        const {data} = await axios.post("/api/doctor/resend",{email},{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -122,7 +122,7 @@ export const ResendEmailDoctorAgain = (email)=>async(dispatch)=>{
 export const Doctor_Registered = (doctorr,navigate)=>async(dispatch)=>{
     dispatch(setCreateDoctorLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/doctor/doctor-registered",doctorr,{
+        const {data} = await axios.post("/api/doctor/doctor-registered",doctorr,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -141,7 +141,7 @@ export const Doctor_Registered = (doctorr,navigate)=>async(dispatch)=>{
 export const Create_Doctor = (doctorr)=>async(dispatch)=>{
     dispatch(setCreateDoctorLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/doctor/adddoctor",doctorr,{
+        const {data} = await axios.post("/api/doctor/adddoctor",doctorr,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -158,7 +158,7 @@ export const Create_Doctor = (doctorr)=>async(dispatch)=>{
 export const Fetch_Doctor_Detail = (id)=>async(dispatch)=>{
     dispatch(setDoctorLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/doctor/doctor/${id}`,{
+        const {data} = await axios.get(`/api/doctor/doctor/${id}`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -172,7 +172,7 @@ export const Fetch_Doctor_Detail = (id)=>async(dispatch)=>{
 export const Fetch_Doctor_Profile = ()=>async(dispatch)=>{
     dispatch(setDoctorLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/doctor/doctor-profile`,{
+        const {data} = await axios.get(`/api/doctor/doctor-profile`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -186,7 +186,7 @@ export const Fetch_Doctor_Profile = ()=>async(dispatch)=>{
 export const Fetch_Featured_Doctors = ()=>async(dispatch)=>{
     dispatch(setDoctorLoading())
     try {
-        const {data} = await axios.get("http://localhost/api/doctor/featuredDoctor",{
+        const {data} = await axios.get("/api/doctor/featuredDoctor",{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -201,7 +201,7 @@ export const Fetch_Featured_Doctors = ()=>async(dispatch)=>{
 export const Create_DOctor_Review = (review,id)=>async(dispatch)=>{
     dispatch(setReviewLoading())
     try {
-        const {data} = await axios.post(`http://localhost/api/doctor/create-review/${id}`,review,{
+        const {data} = await axios.post(`/api/doctor/create-review/${id}`,review,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -220,7 +220,7 @@ export const Create_DOctor_Review = (review,id)=>async(dispatch)=>{
 export const Update_Doctor_Profile = (profile,id)=>async(dispatch)=>{
     dispatch(setUpdatedocLoading())
     try {
-        const {data} = await axios.put(`http://localhost/api/doctor/doctorUpdateProfile/${id}`,profile,{
+        const {data} = await axios.put(`/api/doctor/doctorUpdateProfile/${id}`,profile,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -238,7 +238,7 @@ export const Update_Doctor_Profile = (profile,id)=>async(dispatch)=>{
 export const Update_Password = (profile)=>async(dispatch)=>{
     dispatch(setUpdatedocLoading())
     try {
-        const {data} = await axios.put(`http://localhost/api/doctor/changePassword`,profile,{
+        const {data} = await axios.put(`/api/doctor/changePassword`,profile,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -258,7 +258,7 @@ export const Update_Password = (profile)=>async(dispatch)=>{
 export const Change_Availability = ()=>async(dispatch)=>{
     dispatch(setUpdatedocLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/doctor/change-available`,{
+        const {data} = await axios.get(`/api/doctor/change-available`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -276,7 +276,7 @@ export const Change_Availability = ()=>async(dispatch)=>{
 export const Change_Featured = (id)=>async(dispatch)=>{
     dispatch(setCreateDoctorLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/doctor/change-featured/${id}`,{
+        const {data} = await axios.get(`/api/doctor/change-featured/${id}`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -294,7 +294,7 @@ export const Change_Featured = (id)=>async(dispatch)=>{
 export const Launch_Doctor = (id)=>async(dispatch)=>{
     dispatch(setLaunchLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/doctor/doctor-launch/${id}`,{
+        const {data} = await axios.get(`/api/doctor/doctor-launch/${id}`,{
             headers:{
                 'Content-Type':'application/json'
             },

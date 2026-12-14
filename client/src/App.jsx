@@ -61,7 +61,7 @@ const App = () => {
 
   useEffect(()=>{
     const apifetch = async()=>{
-      const response = await fetch("http://localhost/api/payment/api-key",{
+      const response = await fetch("/api/payment/api-key",{
         method: "GET",
         headers: {
           'Content-Type': 'application/json',

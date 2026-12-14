@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 export const fetch_Categories = ()=>async(dispatch)=>{
     dispatch(setCategoryloading())
     try {
-        const {data} = await axios.get("http://localhost/api/extra/categories",{
+        const {data} = await axios.get("/api/extra/categories",{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -21,7 +21,7 @@ export const fetch_Categories = ()=>async(dispatch)=>{
 export const Fetch_Category = (id)=>async(dispatch)=>{
     // dispatch(setCategoryloading())
     try {
-        const {data} = await axios.get(`http://localhost/api/extra/category/${id}`,{
+        const {data} = await axios.get(`/api/extra/category/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -36,7 +36,7 @@ export const Fetch_Category = (id)=>async(dispatch)=>{
 export const Update_Category = (category,id,close)=>async(dispatch)=>{
     dispatch(setCreateLoading())
     try {
-        const {data} = await axios.put(`http://localhost/api/extra/update-category/${id}`,category,{
+        const {data} = await axios.put(`/api/extra/update-category/${id}`,category,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -57,7 +57,7 @@ export const Update_Category = (category,id,close)=>async(dispatch)=>{
 export const CreateCategory = (category)=>async(dispatch)=>{
     dispatch(setCreateLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/extra/create",category,{
+        const {data} = await axios.post("/api/extra/create",category,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -82,7 +82,7 @@ export const CreateCategory = (category)=>async(dispatch)=>{
 export const Fetch_UserStats = ()=>async(dispatch)=>{
     dispatch(setUserStatLoading())
     try {
-        const {data} = await axios.get("http://localhost/api/extra/userstat-stats",{
+        const {data} = await axios.get("/api/extra/userstat-stats",{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -97,7 +97,7 @@ export const Fetch_UserStats = ()=>async(dispatch)=>{
 export const Fetch_UserStat = (id)=>async(dispatch)=>{
     // dispatch(setCategoryloading())
     try {
-        const {data} = await axios.get(`http://localhost/api/extra/userstat-stat/${id}`,{
+        const {data} = await axios.get(`/api/extra/userstat-stat/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -112,7 +112,7 @@ export const Fetch_UserStat = (id)=>async(dispatch)=>{
 export const Update_userStat = (stat,id,close)=>async(dispatch)=>{
     dispatch(setCreateLoading())
     try {
-        const {data} = await axios.put(`http://localhost/api/extra/userstat-update/${id}`,stat,{
+        const {data} = await axios.put(`/api/extra/userstat-update/${id}`,stat,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -133,7 +133,7 @@ export const Update_userStat = (stat,id,close)=>async(dispatch)=>{
 export const Delete_UserStat = (id)=>async(dispatch)=>{
     dispatch(setDeleteLoading())
     try {
-        const {data} = await axios.delete(`http://localhost/api/extra/userstat-delete/${id}`,{
+        const {data} = await axios.delete(`/api/extra/userstat-delete/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -151,7 +151,7 @@ export const Delete_UserStat = (id)=>async(dispatch)=>{
 export const CreateUsetStat = (stat,close)=>async(dispatch)=>{
     dispatch(setCreateLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/extra/userstat-create",stat,{
+        const {data} = await axios.post("/api/extra/userstat-create",stat,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -174,7 +174,7 @@ export const CreateUsetStat = (stat,close)=>async(dispatch)=>{
 export const Fetch_AppStats = ()=>async(dispatch)=>{
     dispatch(setUserStatLoading())
     try {
-        const {data} = await axios.get("http://localhost/api/extra/appstat-stats",{
+        const {data} = await axios.get("/api/extra/appstat-stats",{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -189,7 +189,7 @@ export const Fetch_AppStats = ()=>async(dispatch)=>{
 export const Fetch_AppStat = (id)=>async(dispatch)=>{
     // dispatch(setCategoryloading())
     try {
-        const {data} = await axios.get(`http://localhost/api/extra/appstat-stat/${id}`,{
+        const {data} = await axios.get(`/api/extra/appstat-stat/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -204,7 +204,7 @@ export const Fetch_AppStat = (id)=>async(dispatch)=>{
 export const Update_AppStat = (stat,id,close)=>async(dispatch)=>{
     dispatch(setCreateLoading())
     try {
-        const {data} = await axios.put(`http://localhost/api/extra/appstat-update/${id}`,stat,{
+        const {data} = await axios.put(`/api/extra/appstat-update/${id}`,stat,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -225,7 +225,7 @@ export const Update_AppStat = (stat,id,close)=>async(dispatch)=>{
 export const Delete_AppStat = (id)=>async(dispatch)=>{
     dispatch(setDeleteLoading())
     try {
-        const {data} = await axios.delete(`http://localhost/api/extra/appstat-delete/${id}`,{
+        const {data} = await axios.delete(`/api/extra/appstat-delete/${id}`,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -243,7 +243,7 @@ export const Delete_AppStat = (id)=>async(dispatch)=>{
 export const CreateAppStat = (stat,close)=>async(dispatch)=>{
     dispatch(setCreateLoading())
     try {
-        const {data} = await axios.post("http://localhost/api/extra/appstat-create",stat,{
+        const {data} = await axios.post("/api/extra/appstat-create",stat,{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'
@@ -264,7 +264,7 @@ export const CreateAppStat = (stat,close)=>async(dispatch)=>{
 export const FinanceData = ()=>async(dispatch)=>{
     dispatch(setFinanceLoading())
     try {
-        const {data} = await axios.get("http://localhost/api/extra/finance-get",{
+        const {data} = await axios.get("/api/extra/finance-get",{
             withCredentials:true,
             headers:{
                 'Content-Type':'application/json'

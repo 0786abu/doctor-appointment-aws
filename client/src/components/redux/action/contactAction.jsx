@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 export const Create_Contact = (contactt,setData)=>async(dispatch)=>{
     dispatch(setCreateContactLoading())
     try {
-        const {data} = await axios.post(`http://localhost/api/contact/create`,contactt,{
+        const {data} = await axios.post(`/api/contact/create`,contactt,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -31,7 +31,7 @@ export const Create_Contact = (contactt,setData)=>async(dispatch)=>{
 export const Fetch_Contacts = ()=>async(dispatch)=>{
     dispatch(setContactloading())
     try {
-        const {data} = await axios.get(`http://localhost/api/contact/getcontacts`,{
+        const {data} = await axios.get(`/api/contact/getcontacts`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -45,7 +45,7 @@ export const Fetch_Contacts = ()=>async(dispatch)=>{
 export const Delete_Contact = (id)=>async(dispatch)=>{
     dispatch(setCreateContactLoading())
     try {
-        const {data} = await axios.delete(`http://localhost/api/contact/delete/${id}`,{
+        const {data} = await axios.delete(`/api/contact/delete/${id}`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -63,7 +63,7 @@ export const Delete_Contact = (id)=>async(dispatch)=>{
 export const Create_Report = (id,message,close)=>async(dispatch)=>{
     dispatch(setCreateReportLoading())
     try {
-        const {data} = await axios.post(`http://localhost/api/report/create/${id}`,{message},{
+        const {data} = await axios.post(`/api/report/create/${id}`,{message},{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -83,7 +83,7 @@ export const Create_Report = (id,message,close)=>async(dispatch)=>{
 export const fetch_Reports = ()=>async(dispatch)=>{
     dispatch(setReportLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/report/reports`,{
+        const {data} = await axios.get(`/api/report/reports`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -99,7 +99,7 @@ export const fetch_Reports = ()=>async(dispatch)=>{
 export const AdminReportDoctor = (id,close)=>async(dispatch)=>{
     dispatch(setCreateReportLoading())
     try {
-        const {data} = await axios.get(`http://localhost/api/report/admin-report/${id}`,{
+        const {data} = await axios.get(`/api/report/admin-report/${id}`,{
             headers:{
                 'Content-Type':'application/json'
             },
@@ -119,7 +119,7 @@ export const AdminReportDoctor = (id,close)=>async(dispatch)=>{
 export const Delete_Report = (id)=>async(dispatch)=>{
     dispatch(setCreateContactLoading())
     try {
-        const {data} = await axios.delete(`http://localhost/api/report/delete-report/${id}`,{
+        const {data} = await axios.delete(`/api/report/delete-report/${id}`,{
             headers:{
                 'Content-Type':'application/json'
             },
