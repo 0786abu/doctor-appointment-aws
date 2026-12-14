@@ -1,0 +1,35 @@
+services:
+  frontend:
+    container_name: doctor-frontend
+    build:
+      context: ./client
+      dockerfile: dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - doctor-appointment-network
+
+  backend:
+    container_name: doctor-backend
+    build:
+      context: ./server
+      dockerfile: dockerfile
+    env_file:
+      - ./server/.env
+    expose:
+      - "5800"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:5800/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - doctor-appointment-network
+
+networks:
+  doctor-appointment-network:
+    driver: bridge
